@@ -1,0 +1,17 @@
+# Experimento de Ingeniería del Caos (Chaos Mesh):
+# Simula la caída inesperada de un Pod del microservicio de mascotas para validar la autorrecuperación de Kubernetes.
+apiVersion: chaos-mesh.org/v1alpha1
+kind: PodChaos
+metadata:
+  name: vetcare-pets-pod-kill
+  namespace: default
+spec:
+  action: pod-kill
+  mode: one
+  selector:
+    namespaces:
+      - default
+    labelSelectors:
+      'app': 'patients'
+  scheduler:
+    cron: '@every 5m'

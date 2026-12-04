@@ -1,0 +1,20 @@
+# Experimento de Ingeniería del Caos (Chaos Mesh):
+# Inyecta latencia de red de 500ms en el microservicio de autenticación para probar tolerancia a fallos.
+apiVersion: chaos-mesh.org/v1alpha1
+kind: NetworkChaos
+metadata:
+  name: vetcare-auth-network-delay
+  namespace: default
+spec:
+  action: delay
+  mode: all
+  selector:
+    namespaces:
+      - default
+    labelSelectors:
+      'app': 'auth'
+  delay:
+    latency: '500ms'
+    correlation: '25'
+    jitter: '50ms'
+  duration: '2m'
